@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Site Multilíngue</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --text-color: #212529;
+      --card-bg: #ffffff;
+      --primary: #007bff;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --card-bg: #1e1e1e;
+      --primary: #4da3ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.4s ease;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--card-bg);
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .theme-toggle, .lang-button {
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .lang-button {
+      font-size: 1.1rem;
+      padding: 8px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+    }
+
+    [data-theme="dark"] .lang-button {
+      border-color: #444;
+    }
+
+    .theme-toggle:hover, .lang-button:hover {
+      background-color: rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] .theme-toggle:hover,
+    [data-theme="dark"] .lang-button:hover {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    main {
+      padding: 60px 0;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, var(--primary), #0056b3);
+      color: white;
+      border-radius: 16px;
+      margin-bottom: 50px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #666;
+      border-top: 1px solid #ddd;
+    }
+
+    [data-theme="dark"] footer {
+      color: #aaa;
+      border-top-color: #333;
+    }
+
+    .lang-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .lang-options {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background-color: var(--card-bg);
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      z-index: 200;
+      min-width: 160px;
+    }
+
+    [data-theme="dark"] .lang-options {
+      border-color: #444;
+    }
+
+    .lang-option {
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-option:hover {
+      background-color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .lang-option:hover {
+      background-color: #2a2a2a;
+    }
+  </style>
+</head>
+<body data-theme="light" data-lang="pt">
+
+  <header>
+    <div class="container">
+      <nav>
+        <h1 id="logo">MeuSite</h1>
+        
+        <div class="controls">
+          <!-- Botão de Idioma -->
+          <div class="lang-menu">
+            <button class="lang-button" id="currentLang">🇧🇷 Português</button>
+            <div class="lang-options" id="langOptions">
+              <div class="lang-option" data-lang="pt">🇧🇷 Português</div>
+              <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+              <div class="lang-option" data-lang="en">🇬🇧 English</div>
+            </div>
+          </div>
+
+          <!-- Botão Tema -->
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <h2 id="hero-title">Bem-vindo ao meu site!</h2>
+        <p id="hero-text" style="font-size: 1.3rem; max-width: 700px; margin: 0 auto;">
+          Este site suporta múltiplos idiomas e modo escuro.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="card1-title">✨ Design Moderno</h3>
+          <p id="card1-text">Interface limpa, bonita e com transições suaves.</p>
+        </div>
+        <div class="card">
+          <h3 id="card2-title">🌍 Multilíngue</h3>
+          <p id="card2-text">Suporte a Português, Espanhol e Inglês.</p>
+        </div>
+        <div class="card">
+          <h3 id="card3-title">🌗 Modo Escuro</h3>
+          <p id="card3-text">Proteja seus olhos com o tema escuro elegante.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footer-text">Feito com ❤️ por Alessandro • 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== TEXTOS EM 3 IDIOMAS ====================
+    const translations = {
+      pt: {
+        logo: "MeuSite",
+        heroTitle: "Bem-vindo ao meu site!",
+        heroText: "Este site suporta múltiplos idiomas e modo escuro completo.",
+        card1Title: "✨ Design Moderno",
+        card1Text: "Interface limpa, bonita e com transições suaves.",
+        card2Title: "🌍 Multilíngue",
+        card2Text: "Suporte a Português, Espanhol e Inglês.",
+        card3Title: "🌗 Modo Escuro",
+        card3Text: "Proteja seus olhos com o tema escuro elegante.",
+        footerText: "Feito com ❤️ por Alessandro • 2026"
+      },
+      es: {
+        logo: "MiSitio",
+        heroTitle: "¡Bienvenido a mi sitio!",
+        heroText: "Este sitio soporta múltiples idiomas y modo oscuro completo.",
+        card1Title: "✨ Diseño Moderno",
+        card1Text: "Interfaz limpia, bonita y con transiciones suaves.",
+        card2Title: "🌍 Multilingüe",
+        card2Text: "Soporte para Portugués, Español e Inglés.",
+        card3Title: "🌗 Modo Oscuro",
+        card3Text: "Protege tus ojos con el tema oscuro elegante.",
+        footerText: "Hecho con ❤️ por Alessandro • 2026"
+      },
+      en: {
+        logo: "MySite",
+        heroTitle: "Welcome to my website!",
+        heroText: "This site supports multiple languages and full dark mode.",
+        card1Title: "✨ Modern Design",
+        card1Text: "Clean, beautiful interface with smooth transitions.",
+        card2Title: "🌍 Multilingual",
+        card2Text: "Support for Portuguese, Spanish and English.",
+        card3Title: "🌗 Dark Mode",
+        card3Text: "Protect your eyes with elegant dark theme.",
+        footerText: "Made with ❤️ by Alessandro • 2026"
+      }
+    };
+
+    // Elementos
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const currentLangBtn = document.getElementById('currentLang');
+    const langOptions = document.getElementById('langOptions');
+    const langOptionsItems = document.querySelectorAll('.lang-option');
+
+    // ==================== FUNÇÕES DE IDIOMA ====================
+    function setLanguage(lang) {
+      body.setAttribute('data-lang', lang);
+      
+      // Atualiza textos
+      document.getElementById('logo').textContent = translations[lang].logo;
+      document.getElementById('hero-title').textContent = translations[lang].heroTitle;
+      document.getElementById('hero-text').textContent = translations[lang].heroText;
+      document.getElementById('card1-title').textContent = translations[lang].card1Title;
+      document.getElementById('card1-text').textContent = translations[lang].card1Text;
+      document.getElementById('card2-title').textContent = translations[lang].card2Title;
+      document.getElementById('card2-text').textContent = translations[lang].card2Text;
+      document.getElementById('card3-title').textContent = translations[lang].card3Title;
+      document.getElementById('card3-text').textContent = translations[lang].card3Text;
+      document.getElementById('footer-text').textContent = translations[lang].footerText;
+
+      // Atualiza botão atual
+      const flag = lang === 'pt' ? '🇧🇷' : lang === 'es' ? '🇪🇸' : '🇬🇧';
+      const name = lang === 'pt' ? 'Português' : lang === 'es' ? 'Español' : 'English';
+      currentLangBtn.innerHTML = `${flag} ${name}`;
+
+      localStorage.setItem('language', lang);
+    }
+
+    // ==================== FUNÇÕES DE TEMA ====================
+    function toggleTheme() {
+      let currentTheme = body.getAttribute('data-theme');
+      let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        body.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        body.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    }
+
+    // ==================== EVENTOS ====================
+    // Clique no botão de idioma
+    currentLangBtn.addEventListener('click', () => {
+      langOptions.style.display = langOptions.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Escolher idioma
+    langOptionsItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const selectedLang = item.getAttribute('data-lang');
+        setLanguage(selectedLang);
+        langOptions.style.display = 'none';
+      });
+    });
+
+    // Fechar menu ao clicar fora
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-menu')) {
+        langOptions.style.display = 'none';
+      }
+    });
+
+    // Tema
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // ==================== INICIALIZAÇÃO ====================
+    window.onload = () => {
+      // Carregar idioma salvo ou padrão (Português)
+      const savedLang = localStorage.getItem('language') || 'pt';
+      setLanguage(savedLang);
+
+      // Carregar tema
+      loadTheme();
+    };
+  </script>
+</body>
+</html>
